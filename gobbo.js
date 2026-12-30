@@ -1,26 +1,31 @@
+const wordList = [
+    {word: "Gobbo", weight: 0.0},
+    {word: "wants", weight: 0.5},
+    {word: "craves", weight: 0.5},
+    {word: "pie", weight: 1.0},
+    {word: "beer", weight: 1.0}
+];
 
-
-function genSequence() {
-
-    let sequence = [];
-
-    const possession = ["'s mom", "'s mug", "'s wallet", "'s treasure"];
-    const adjective = [" happy", " sad", " full", " empty", " slow", " fast", " hight", " low", " early", " late"];
-    const transVerb = [" ran over", " killed", " fed", " loves", " cherishes", " saw"];
-    const intransVerb = [" ran", " jumped", " tooted", " brushed teeth", " swabbed deck"];
-    const object = [" you", " friend", " mudcrab", " enemy"];
-
-
-    function check() {
-        return Math.floor(Math.random()*2);
-    }
-    function select(arr) {
-        sequence.unshift(arr[Math.floor(Math.random()*(arr.legnth))]);
-    }
-
-    
-
-    console.log(`Gobbo` + sequence.toString() + ".");
+function select(arr) {
+    return Math.floor(Math.random() * arr.length);
 }
 
-genSequence();
+function generate() {
+    let sentenceArr = [];
+    let currentWeight = 0.0;
+
+    for(let i = 0; i < 3; i++) {
+        let newWord = wordList.filter((word) => (word.weight === currentWeight));
+        currentWeight += 0.5;
+        sentenceArr.push(newWord[select(newWord)].word);
+    }
+
+    sentenceArr.push('!');
+    let a = sentenceArr.toString();
+    let b = a.slice(0, (a.length - 2)) + a.slice(a.length - 1);
+    let sentenceString = b.replaceAll(',', ' ');
+
+    return sentenceString;
+}
+
+console.log(generate());
