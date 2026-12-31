@@ -1,11 +1,27 @@
 const wordList = [
-    {word: "Gobbo", weight: 0.0, pull: 0.5},
-    {word: "wants", weight: 0.5, pull: 0.5},
-    {word: "craves", weight: 0.5, pull: 0.5},
-    {word: "loves", weight: 0.5, pull: 0.5},
-    {word: "pie", weight: 1.0, pull: 100.0},
-    {word: "beer", weight: 1.0, pull: 100.0},
-    {word: "you", weight: 1.0, pull: 100.0}
+    // {word: "Gobbo", tag: "begin", neighbor: ["verb"]},
+
+    // {word: "wants", tag: "verb", neighbor: ["noun"]},
+    // {word: "craves", tag: "verb", neighbor: ["noun"]},
+    // {word: "loves", tag: "verb", neighbor: ["noun"]},
+
+    // {word: "pie", tag: "noun", neighbor: ["end"]},
+    // {word: "beer", tag: "noun", neighbor: ["end"]},
+    // {word: "you", tag: "noun", neighbor: ["end"]},
+
+    {word: "Gobbo", tag: "begin", neighbor: "verb"},
+
+    {word: "wants", tag: "verb", neighbor: "noun"},
+    {word: "craves", tag: "verb", neighbor: "noun"},
+    {word: "loves", tag: "verb", neighbor: "noun"},
+
+    {word: "pie", tag: "noun", neighbor: "end"},
+    {word: "beer", tag: "noun", neighbor: "end"},
+    {word: "you", tag: "noun", neighbor: "end"},
+
+    {word: ".", tag: "end", neighbor: null},
+    {word: "!", tag: "end", neighbor: null},
+    {word: "?", tag: "end", neighbor: null}
 ];
 
 function select(arr) {
@@ -14,16 +30,18 @@ function select(arr) {
 
 function generate() {
     let sentenceArr = [];
-    let currentWeight = 0.0;
+    let weight = "begin";
 
     do {
-        let selection = wordList.filter((word) => (word.weight === currentWeight));
+        let selection = wordList.filter((word) => (word.tag === weight));
+        // console.log(selection);
         let word = selection[select(selection)];
-        currentWeight += word.pull;
+        // console.log(word.neighbor[0]);
+        weight = word.neighbor;
+        // console.log(weight);
         sentenceArr.push(word.word);
-    } while (currentWeight < 100.0);
+    } while (weight !== null);
 
-    sentenceArr.push('!');
     let a = sentenceArr.toString();
     let b = a.slice(0, (a.length - 2)) + a.slice(a.length - 1);
     let sentenceString = b.replaceAll(',', ' ');
@@ -32,3 +50,5 @@ function generate() {
 }
 
 console.log(generate());
+
+// console.log(wordList[0].neighbor[0]);
